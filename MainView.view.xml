@@ -1,0 +1,131 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    controllerName="sb.custom.plugins.batcupdate.controller.MainView"
+    width="100%"
+    height="100%">
+
+    <Panel
+        id="panelPlugin"
+        width="100%"
+        height="100%"
+        expandable="false"
+        expanded="false"
+        accessibleRole="Region"
+        backgroundDesign="Transparent"
+        class="sapUiNoContentPadding">
+
+        <headerToolbar>
+            <Toolbar height="3rem">
+                <Button
+                    id="backButton"
+                    visible="false"
+                    text="{i18n>template.back.btn}"
+                    tooltip="{i18n>template.back.tooltip}"
+                    icon="sap-icon://nav-back"
+                    press="onBackPress"/>
+                <Title id="headerTitle" text="{i18n>batchManaged.title}" level="H4"/>
+                <ToolbarSpacer/>
+                <Button
+                    id="refreshButton"
+                    tooltip="{i18n>batchManaged.refresh.tooltip}"
+                    icon="sap-icon://refresh"
+                    press="onRefresh"/>
+                <Button
+                    id="saveBatchButton"
+                    text="{i18n>batchManaged.save.btn}"
+                    tooltip="{i18n>batchManaged.save.tooltip}"
+                    icon="sap-icon://save"
+                    type="Emphasized"
+                    press="onSaveBatch"/>
+                <Button
+                    id="closeButton"
+                    visible="false"
+                    tooltip="{i18n>template.close.tooltip}"
+                    icon="sap-icon://decline"
+                    press="onClosePress"/>
+            </Toolbar>
+        </headerToolbar>
+
+        <content>
+            <!-- Loading / Error State -->
+            <VBox id="statusBox" visible="false" class="brStatusBox" justifyContent="Center" alignItems="Center" width="100%">
+                <BusyIndicator id="busyIndicator" visible="false" size="1rem"/>
+                <Text id="statusText" text="" class="brStatusText"/>
+            </VBox>
+
+            <!-- Batch Managed Materials Table -->
+            <Table
+                id="batchManagedTable"
+                items="{batchModel>/batchManagedItems}"
+                noDataText="{i18n>batchManaged.noData}"
+                alternateRowColors="true"
+                sticky="ColumnHeaders"
+                class="brBatchTable">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="{i18n>batchManaged.tableTitle}" level="H5"/>
+                        <ToolbarSpacer/>
+                        <ObjectStatus
+                            id="itemCountStatus"
+                            text="{batchModel>/itemCountText}"
+                            state="Information"
+                            icon="sap-icon://batch-payments"/>
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="6rem">
+                        <Text text="{i18n>batchManaged.col.sequence}"/>
+                    </Column>
+                    <Column width="12rem">
+                        <Text text="{i18n>batchManaged.col.material}"/>
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="{i18n>batchManaged.col.description}"/>
+                    </Column>
+                    <Column width="10rem" hAlign="Center">
+                        <Text text="{i18n>batchManaged.col.batchManaged}"/>
+                    </Column>
+                    <Column width="14rem">
+                        <Text text="{i18n>batchManaged.col.plannedBatch}"/>
+                    </Column>
+                    <Column width="8rem" hAlign="End">
+                        <Text text="{i18n>batchManaged.col.targetQty}"/>
+                    </Column>
+                    <Column width="8rem" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="{i18n>batchManaged.col.consumedQty}"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{batchModel>sequence}"/>
+                            <ObjectIdentifier title="{batchModel>material}" class="brMaterialId"/>
+                            <Text text="{batchModel>description}"/>
+                            <ObjectStatus
+                                text="{batchModel>batchManaged}"
+                                state="Success"
+                                icon="sap-icon://complete"/>
+                            <Input value="{batchModel>enteredBatchNumber}" placeholder="{i18n>batchManaged.batch.placeholder}" editable="{= !${batchModel>plannedBatchNumber} }" valueState="{batchModel>batchNumberValueState}" valueStateText="{i18n>batchManaged.batch.required}" liveChange="onBatchNumberChange"/>
+                            <ObjectNumber
+                                number="{batchModel>targetQty}"
+                                unit="{batchModel>uom}"
+                                state="None"/>
+                            <ObjectNumber
+                                number="{batchModel>consumedQty}"
+                                unit="{batchModel>uom}"
+                                state="{= ${batchModel>consumedQty} >= ${batchModel>targetQty} ? 'Success' : 'Warning'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Panel>
+
+</mvc:View>

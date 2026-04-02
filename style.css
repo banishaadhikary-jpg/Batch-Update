@@ -1,0 +1,26 @@
+/* Batch Managed Materials Plugin Styles */
+
+.brBatchTable {
+    width: 100%;
+}
+
+.brBatchTable .sapMListTblHeaderCell {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.brMaterialId .sapMObjITitle {
+    font-weight: 600;
+    color: #0a6ed1;
+}
+
+.brStatusBox {
+    padding: 2rem;
+    min-height: 5rem;
+}
+
+.brStatusText {
+    color: #bb0000;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}

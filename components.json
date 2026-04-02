@@ -1,0 +1,15 @@
+{
+	"components": [
+		{
+			"id": "batcupdate",
+			"type": "VIEW_PLUGIN",
+			"allowMultipleInstances": false,
+			"name": "sb.custom.plugins.batcupdate",
+			"propertyEditor": "sb.custom.plugins.batcupdate.builder.PropertyEditor",
+			"i18n": "sb.custom.plugins.batcupdate.i18n.i18n",
+            "productionProcessEnabled": false,
+           "productionProcessTitle": "batcupdate",
+			"supportedPodTypes": ["ORDER"]
+		}   
+	]
+}
